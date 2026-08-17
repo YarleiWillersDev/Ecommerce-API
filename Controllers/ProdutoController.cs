@@ -1,6 +1,6 @@
-﻿using ECommerce.Api.Models;
-using ECommerce.Api.Models.Requests;
-using ECommerce.Api.Services;
+﻿using ECommerce.Api.Application.Produtos.Commands.CriarProduto;
+using ECommerce.Api.Models;
+using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ECommerce.Api.Controllers
@@ -11,26 +11,19 @@ namespace ECommerce.Api.Controllers
     public class ProdutoController : ControllerBase
     {
 
-        private readonly IProdutoService _produtoService;
+        private readonly IMediator _mediator;
 
-        public ProdutoController(IProdutoService produtoService)
+        public ProdutoController(IMediator mediator)
         {
-            _produtoService = produtoService;
+            _mediator = mediator;
         }
 
         [HttpPost]
-        public ActionResult<Produto> Criar(CriarProdutoRequest request)
+        public async Task<ActionResult<Produto>> Criar(CriarProdutoCommand command)
         {
-            if (request is null)
-                throw new ArgumentNullException("É obrigatório informar um produto");
+            var produto = await _mediator.Send(command);
 
-            return _produtoService.Criar(request);
-        }
-
-        [HttpGet]
-        public ActionResult<IEnumerable<Produto>> ObterTodos()
-        {
-            return Ok(_produtoService.ObterTodos());
+            return Ok(produto);
         }
     }
 }
