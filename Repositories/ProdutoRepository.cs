@@ -16,5 +16,10 @@ namespace ECommerce.Api.Repositories
         {
             return _produtos;
         }
+
+        public Produto? GetById(long id)
+        {
+            return _produtos.FirstOrDefault(p => p.Id == id);
+        }
     }
 }

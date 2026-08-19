@@ -7,5 +7,6 @@ namespace ECommerce.Api.Repositories
 
         void Add(Produto produto);
         IEnumerable<Produto> GetAll();
+        Produto? GetById(long id);
     }
 }

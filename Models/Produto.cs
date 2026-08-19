@@ -28,5 +28,14 @@
             Preco = preco;
             Estoque = estoque;
         }
+
+        public void AtualizarEstoque(int quantidade)
+        {
+            if (Estoque + quantidade < 0)
+                throw new InvalidOperationException("O estoque não pode ser atualizado pois ficará com valor negativo.");
+
+            Estoque += quantidade;
+        }
     }
 }
+    
